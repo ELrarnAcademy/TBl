@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Epithelial Tissue — MCQ Quiz (with Answers & Explanations)</title>
+  <style>
+    :root{
+      --brand:#0b5ea8;
+      --ink:#111827;
+      --muted:#6b7280;
+      --bg:#f7f9fb;
+      --card:#ffffff;
+      --ok:#16a34a;
+      --bad:#dc2626;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);}
+    header{padding:24px 16px;text-align:center;background:linear-gradient(180deg,#ffffff, #eef5ff);border-bottom:1px solid #e5e7eb}
+    h1{margin:0;font-size:clamp(20px,3.3vw,30px);color:var(--brand);}
+    p.sub{margin:.25rem 0 0;color:var(--muted)}
+    main{max-width:900px;margin:24px auto;padding:0 16px 40px}
+    .card{background:var(--card);border:1px solid #e5e7eb;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .qhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+    .qid{background:var(--brand);color:#fff;border-radius:8px;padding:4px 10px;font-weight:700}
+    .qtext{font-weight:600}
+    .opts{display:grid;gap:8px;margin-top:10px}
+    label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer}
+    label.opt input{margin-top:2px}
+    .actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    button{border:1px solid #d1d5db;background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
+    button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .feedback{margin-top:10px;padding:10px;border-radius:10px;display:none}
+    .ok{background:#ecfdf5;border:1px solid #a7f3d0;color:var(--ok)}
+    .bad{background:#fef2f2;border:1px solid #fecaca;color:var(--bad)}
+    .exp{margin-top:6px;color:#374151}
+    .score{position:sticky;bottom:12px;left:0;right:0;max-width:900px;margin:0 auto;padding:8px 16px}
+    .pill{display:inline-block;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;padding:6px 10px;border-radius:999px;font-size:14px}
+    footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+    @media (max-width:520px){
+      .card{padding:14px}
+      .actions{gap:6px}
+      button{padding:8px 12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Epithelial Tissue — MCQ Quiz</h1>
+    <p class="sub">Single-page, mobile-friendly. Click “Check answer” to see correctness and explanation.</p>
+  </header>
+  <main id="app"></main>
+
+  <div class="score" id="scorebar">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="pill" id="progress">0 / 20 answered</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="checkAll">Check all</button>
+        <button class="primary" id="showScore">Show score</button>
+        <span class="pill" id="scoretext">Score: 0%</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>Questions adapted from uploaded quiz; answers aligned to the model key.</div>
+  </footer>
+
+<script>
+const QUESTIONS = [{"q": "Which of the following is a fundamental characteristic that distinguishes epithelial tissue from other tissue types?", "options": ["Abundant extracellular matrix", "Rich blood supply (vascularity)", "High regenerative capacity", "Widely spaced cells"], "answer": "High regenerative capacity", "explanation": "Epithelia have little ECM and are avascular but renew rapidly via stem cells in basal layers."}, {"q": "Epithelial cells exhibit polarity. Which domain faces the external environment or a lumen and often contains microvilli or cilia?", "options": ["Lateral domain", "Apical domain", "Basal domain", "Extracellular domain"], "answer": "Apical domain", "explanation": "The apical surface faces a free surface/lumen and may show microvilli or cilia."}, {"q": "The specialized extracellular matrix that anchors the epithelium to underlying connective tissue and provides a scaffold for regeneration is called the:", "options": ["Lamina propria", "Reticular lamina only", "Basement membrane", "Apical lamina"], "answer": "Basement membrane", "explanation": "The basement membrane (basal lamina + reticular lamina) binds epithelium to CT and guides repair."}, {"q": "How do epithelial tissues receive the nutrients necessary for survival?", "options": ["Directly from blood vessels within the epithelium.", "By active transport across the basal surface.", "Through specialized junctions from adjacent cells.", "By diffusion from blood vessels in the underlying connective tissue."], "answer": "By diffusion from blood vessels in the underlying connective tissue.", "explanation": "Epithelia are avascular; solutes diffuse from capillaries in the lamina propria."}, {"q": "What is the primary function of Tight Junctions (Zonula Occludens) located on the lateral membrane of epithelial cells?", "options": ["Enable electrical and metabolic coupling between cells.", "Anchor intermediate filaments for strong mechanical attachment.", "Seal the intercellular space and control paracellular permeability.", "Connect actin filaments to form an adhesion belt."], "answer": "Seal the intercellular space and control paracellular permeability.", "explanation": "Tight junctions form a diffusion barrier at the apical-lateral border, regulating paracellular flow."}, {"q": "An epithelium characterized by a single layer of cells, all resting on the basement membrane, is called:", "options": ["Stratified epithelium", "Simple epithelium", "Pseudostratified columnar epithelium", "Transitional epithelium"], "answer": "Simple epithelium", "explanation": "Simple epithelia have a single cell layer; all cells contact the basement membrane."}, {"q": "Which type of simple epithelium is best suited for functions requiring minimal barrier resistance, such as diffusion and filtration?", "options": ["Simple cuboidal", "Simple columnar", "Simple squamous", "Stratified squamous"], "answer": "Simple squamous", "explanation": "Thin, flat cells minimize diffusion distance (e.g., alveoli, endothelium)."}, {"q": "The simple squamous epithelium that lines the internal lumen surface of all blood vessels and lymphatic vessels is specifically known as:", "options": ["Mesothelium", "Exothelium", "Endothelium", "Transitional epithelium"], "answer": "Endothelium", "explanation": "Endothelium lines blood and lymphatic vessels; mesothelium lines body cavities."}, {"q": "Microvilli are apical specializations that contain actin filaments. What is their primary function, especially in the intestinal epithelium?", "options": ["Motile beating to move mucus and particles.", "Mechanoreception for sensory function.", "Increase surface area for absorption.", "Provide strong mechanical attachment to adjacent cells."], "answer": "Increase surface area for absorption.", "explanation": "Dense microvilli (brush border) greatly expand apical surface for transport."}, {"q": "Simple cuboidal epithelium is typically found forming ducts, tubules, and secretory cells. A classic example of its location is in the:", "options": ["Alveoli of the lungs", "Esophagus", "Tubules of the kidney", "Trachea"], "answer": "Tubules of the kidney", "explanation": "Renal tubules are lined by simple cuboidal cells specialized for transport and secretion."}, {"q": "What is the function of Cilia found on the apical surface of epithelial cells in the respiratory tract?", "options": ["Increase surface area for gas exchange.", "Beat in coordinated waves to move mucus and particles.", "Mechanoreception for detecting internal changes.", "Anchoring the cell to the basal membrane."], "answer": "Beat in coordinated waves to move mucus and particles.", "explanation": "Motile cilia drive mucociliary clearance toward the pharynx."}, {"q": "Simple columnar epithelium lining the GI tract has nuclei typically located:", "options": ["At different, random levels.", "Near the apical surface.", "Near the center of the cell.", "At the same height, often near the base."], "answer": "At the same height, often near the base.", "explanation": "Uniform columnar cells show basally placed nuclei aligned at similar levels."}, {"q": "Transitional epithelium of the urinary tract is ideal for this location because it can:", "options": ["Rapidly secrete large volumes of fluid.", "Absorb sodium ions and water.", "Change cell shape and number of layers to allow for distension.", "Beat cilia to move urine."], "answer": "Change cell shape and number of layers to allow for distension.", "explanation": "Urothelium’s umbrella cells and specialized plaques accommodate stretch without leakage."}, {"q": "Pseudostratified columnar epithelium is defined by the feature that:", "options": ["All cells are of the same height, forming a single layer.", "Only the basal layer of cells is cuboidal.", "All cells rest on the basement membrane, but not all reach the surface.", "The surface cells are dead and replaced by keratin."], "answer": "All cells rest on the basement membrane, but not all reach the surface.", "explanation": "Nuclei at different levels give a stratified look, yet every cell contacts the basal lamina."}, {"q": "Where would you typically find keratinized stratified squamous epithelium?", "options": ["Esophagus", "Trachea", "Kidney tubules", "Skin (Epidermis)"], "answer": "Skin (Epidermis)", "explanation": "The epidermis is keratinized to resist abrasion and water loss."}, {"q": "Replacement of normal respiratory epithelium in smokers by stratified squamous epithelium is called:", "options": ["Dysplasia", "Anaplasia", "Metaplasia", "Hyperplasia"], "answer": "Metaplasia", "explanation": "Metaplasia is a reversible change of one differentiated cell type to another better suited to stress."}, {"q": "The superficial layers of keratinized stratified squamous epithelium are composed of dead cells packed with:", "options": ["Collagen", "Laminin", "Elastin", "Keratin"], "answer": "Keratin", "explanation": "Keratin proteins replace cytoplasm and nuclei, forming a tough protective layer."}, {"q": "Exocrine glands secrete their products onto body surfaces or into body cavities using:", "options": ["Capillaries", "Hemidesmosomes", "Ducts", "Fenestrations"], "answer": "Ducts", "explanation": "Exocrine secretions pass through epithelial ducts to a surface; endocrine secretions enter blood."}, {"q": "Which mode of glandular secretion involves the entire cell rupturing to release the product, as in sebaceous glands?", "options": ["Merocrine", "Apocrine", "Holocrine", "Exocytosis"], "answer": "Holocrine", "explanation": "In holocrine secretion, whole cells disintegrate to release lipid-rich material."}, {"q": "Hemidesmosomes at the basal domain of epithelial cells primarily:", "options": ["Control paracellular permeability.", "Allow passage of small molecules between cells.", "Anchor basal epithelial cells to the basement membrane.", "Connect actin filaments of adjacent cells."], "answer": "Anchor basal epithelial cells to the basement membrane.", "explanation": "Hemidesmosomes link intermediate filaments to basal lamina via integrins (e.g., α6β4)."}];
+
+const app = document.getElementById('app');
+const progress = document.getElementById('progress');
+const scoretext = document.getElementById('scoretext');
+
+function makeQuestionCard(idx, item) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.answer = item.answer;
+
+  const head = document.createElement('div');
+  head.className = 'qhead';
+  const qid = document.createElement('span');
+  qid.className = 'qid';
+  qid.textContent = `Q${idx+1}`;
+  const qtext = document.createElement('div');
+  qtext.className = 'qtext';
+  qtext.textContent = item.q;
+  head.appendChild(qid);
+  head.appendChild(qtext);
+  card.appendChild(head);
+
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+  item.options.forEach((opt, oi) => {
+    const id = `q${idx}_o${oi}`;
+    const label = document.createElement('label');
+    label.className='opt';
+    label.htmlFor = id;
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = `q${idx}`;
+    radio.id = id;
+    radio.value = opt;
+    const span = document.createElement('span');
+    span.textContent = opt;
+    label.appendChild(radio);
+    label.appendChild(span);
+    opts.appendChild(label);
+  });
+  card.appendChild(opts);
+
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  const checkBtn = document.createElement('button');
+  checkBtn.textContent = 'Check answer';
+  checkBtn.addEventListener('click', () => checkOne(card, idx, item));
+  const resetBtn = document.createElement('button');
+  resetBtn.textContent = 'Reset';
+  resetBtn.addEventListener('click', () => resetOne(card));
+  actions.appendChild(checkBtn);
+  actions.appendChild(resetBtn);
+  card.appendChild(actions);
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  card.appendChild(fb);
+
+  return card;
+}
+
+function selectedValue(card) {
+  const input = card.querySelector('input[type="radio"]:checked');
+  return input ? input.value : null;
+}
+
+function checkOne(card, idx, item) {
+  const fb = card.querySelector('.feedback');
+  const val = selectedValue(card);
+  fb.style.display = 'block';
+  if (!val) {
+    fb.className = 'feedback bad';
+    fb.innerHTML = `<strong>Please select an option.</strong>`;
+    updateProgress();
+    return;
+  }
+  if (val === item.answer) {
+    fb.className = 'feedback ok';
+    fb.innerHTML = `<strong>Correct.</strong><div class="exp">${item.explanation}</div>`;
+  } else {
+    fb.className = 'feedback bad';
+    fb.innerHTML = `<strong>Incorrect.</strong> Correct answer: <em>${item.answer}</em><div class="exp">${item.explanation}</div>`;
+  }
+  updateProgress();
+}
+
+function resetOne(card) {
+  const checked = card.querySelector('input[type="radio"]:checked');
+  if (checked) checked.checked = false;
+  const fb = card.querySelector('.feedback');
+  fb.style.display = 'none';
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = [...document.querySelectorAll('.feedback')].filter(f => f.style.display === 'block').length;
+  progress.textContent = `${answered} / ${QUESTIONS.length} answered`;
+  // update score if already shown
+  const scoreShown = scoretext.dataset.shown === '1';
+  if (scoreShown) showScore();
+}
+
+function checkAll() {
+  document.querySelectorAll('.card').forEach((card, i) => {
+    const item = QUESTIONS[i];
+    const val = selectedValue(card);
+    const fb = card.querySelector('.feedback');
+    if (!val) {
+      fb.style.display='block';
+      fb.className='feedback bad';
+      fb.innerHTML = `<strong>Please select an option.</strong>`;
+    } else {
+      checkOne(card, i, item);
+    }
+  });
+  updateProgress();
+}
+
+function showScore() {
+  const cards = [...document.querySelectorAll('.card')];
+  let correct = 0;
+  cards.forEach((card, i) => {
+    const ans = selectedValue(card);
+    if (ans === QUESTIONS[i].answer) correct++;
+  });
+  const pct = Math.round((correct / QUESTIONS.length) * 100);
+  scoretext.textContent = `Score: ${pct}%  (Correct ${correct} / ${QUESTIONS.length})`;
+  scoretext.dataset.shown = '1';
+}
+
+document.getElementById('checkAll').addEventListener('click', checkAll);
+document.getElementById('showScore').addEventListener('click', showScore);
+
+QUESTIONS.forEach((item, idx) => app.appendChild(makeQuestionCard(idx, item)));
+</script>
+</body>
+</html>
